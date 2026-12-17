@@ -1,0 +1,14 @@
+@extends("layouts.app", {title: "Dashboard"})
+@section("content")
+<div class="mx-auto max-w-6xl px-6 py-12">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900">Welcome, {{ userName(w) }}</h1>
+    <p class="mt-2 text-gray-600">Your team is a message away.</p>
+    <a href="{{ route("chat") }}" class="mt-8 flex max-w-xl items-center justify-between rounded-2xl bg-emerald-600 p-6 text-white shadow-sm hover:bg-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2">
+        <span>
+            <span class="block text-lg font-semibold">Open the chat</span>
+            <span class="mt-1 block text-emerald-50">See who is online and say hello.</span>
+        </span>
+        <span aria-hidden="true" class="text-2xl">&rarr;</span>
+    </a>
+</div>
+@endsection

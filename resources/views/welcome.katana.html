@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ config("app.name") }}</title>
+@vite(["resources/css/app.css", "resources/js/app.js"])
+</head>
+<body class="font-sans text-gray-900 antialiased">
+<div class="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-white">
+    <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
+        <a href="/" class="flex items-center gap-2 text-lg font-bold"><x-application-logo class="h-9 w-9" />Chat</a>
+        <div class="flex items-center gap-2 text-sm font-medium">
+@auth
+            <a href="{{ route("chat") }}" class="rounded-lg bg-gray-900 px-4 py-2 text-white hover:bg-gray-700">Open chat</a>
+@else
+            <a href="{{ route("login") }}" class="rounded-lg px-3 py-2 text-gray-600 hover:text-gray-900">Log in</a>
+            <a href="{{ route("register") }}" class="rounded-lg bg-gray-900 px-4 py-2 text-white hover:bg-gray-700">Sign up</a>
+@endauth
+        </div>
+    </nav>
+    <main class="mx-auto max-w-3xl px-6 pt-20 pb-24 text-center">
+        <p class="text-sm font-semibold uppercase tracking-wider text-emerald-600">Real time, built with Golara</p>
+        <h1 class="mt-4 text-5xl font-bold tracking-tight text-balance">Talk with your team, live.</h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-8 text-gray-600">Messages arrive the moment they are sent. See who is online and who is typing, over a WebSocket server that ships inside the app.</p>
+        <div class="mt-10 flex justify-center gap-3">
+            <a href="{{ route("register") }}" class="rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white shadow-sm hover:bg-emerald-500">Start chatting</a>
+            <a href="{{ route("login") }}" class="rounded-lg px-5 py-3 font-semibold text-gray-700 ring-1 ring-gray-200 hover:bg-gray-50">I have an account</a>
+        </div>
+        <div class="mx-auto mt-16 max-w-md space-y-3 rounded-2xl bg-white p-6 text-left shadow-xl shadow-emerald-100 ring-1 ring-gray-100" aria-hidden="true">
+            <div class="flex items-end gap-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-500 text-xs font-semibold text-white">OH</span>
+                <p class="rounded-2xl rounded-bl-md bg-gray-100 px-4 py-2 text-gray-900">Did the deploy go out?</p>
+            </div>
+            <div class="flex justify-end">
+                <p class="rounded-2xl rounded-br-md bg-emerald-600 px-4 py-2 text-white">Yes! One binary, eleven minutes.</p>
+            </div>
+            <p class="flex items-center gap-2 text-sm text-gray-500">
+                <span class="flex gap-1"><span class="h-1.5 w-1.5 animate-bounce rounded-full bg-gray-400"></span><span class="h-1.5 w-1.5 animate-bounce rounded-full bg-gray-400 [animation-delay:150ms]"></span><span class="h-1.5 w-1.5 animate-bounce rounded-full bg-gray-400 [animation-delay:300ms]"></span></span>
+                Omar is typing
+            </p>
+        </div>
+    </main>
+</div>
+</body>
+</html>
